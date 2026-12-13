@@ -14,6 +14,11 @@ def audit_ports(approved_ports, detected_ports):
     print("Authorized ports " + str(authorized_found))
     print("Unauthorized ports " + str(unauthorized_found))
     print("Total Threats Detected: " + str(len(unauthorized_found)))
-audit_ports(approved_ports, detected_ports)
-print('-' * 35)
+    return(unauthorized_found)
+flagged_ports = audit_ports(approved_ports, detected_ports)
+def purge_ports(threats):
+    for port in threats:
+        print("BLOCKED: Firewall rule applied to drop port " + str(port))
+    print('-' * 35)
+purge_ports(flagged_ports)
 print('=== AUDIT COMPLETE ===')
